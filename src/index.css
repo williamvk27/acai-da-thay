@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Breakpoints idênticos ao CSS original (max-width inclusivo) */
+@custom-variant mobile (@media (max-width: 760px));
+@custom-variant xs (@media (max-width: 380px));
+
+@theme {
+  --color-berry: #5b1747;
+  --color-berry2: #7d285f;
+  --color-lime: #a9c94b;
+  --color-cream: #fbfaf6;
+  --color-ink: #251d25;
+  --color-muted: #786f76;
+  --color-line: #eadfe7;
+
+  --font-sans: 'DM Sans', sans-serif;
+  --font-oswald: Oswald, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply m-0 bg-cream font-sans leading-[normal] text-ink;
+  }
+}
