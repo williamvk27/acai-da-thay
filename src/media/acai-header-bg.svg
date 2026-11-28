@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" preserveAspectRatio="none">
+  <!-- base roxa -->
+  <rect width="1440" height="420" fill="#5E184A"/>
+  <!-- onda roxa clara (profundidade) -->
+  <path fill="#7A2268" opacity=".55"
+        d="M0 250 C 220 205 400 300 640 275 C 880 250 1010 175 1220 205 C 1330 220 1400 250 1440 245 V420 H0 Z"/>
+  <!-- mancha verde no canto superior direito -->
+  <path fill="#B9D63A"
+        d="M930 0 C 990 55 1080 85 1180 72 C 1290 58 1350 120 1440 160 V0 Z"/>
+  <!-- onda clara na base, que funde com o fundo da página -->
+  <path fill="#FAF7F2"
+        d="M0 345 C 210 310 370 400 640 382 C 900 365 1020 290 1230 312 C 1335 323 1400 350 1440 345 V420 H0 Z"/>
+</svg>

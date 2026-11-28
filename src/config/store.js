@@ -1,4 +1,5 @@
 // Todo o conteúdo da loja fica aqui: troque textos, preços e opções sem mexer nos componentes.
+import logoSvg from '../media/acai-logo.svg'
 
 export const store = {
   name: 'Açaí da thay',
@@ -10,6 +11,9 @@ export const store = {
 }
 
 export const header = {
+  // Logo completo (ícone + nome). Sem `logoSrc`, o header volta a usar o selo com a letra + textos abaixo.
+  logoSrc: logoSvg,
+  // Também usados como texto alternativo do logo (leitores de tela e Google).
   logoLetter: 'a',
   name: 'AÇAÍ',
   highlight: 'da thay',
