@@ -1,5 +1,6 @@
 // Todo o conteúdo da loja fica aqui: troque textos, preços e opções sem mexer nos componentes.
 import logoSvg from '../media/acai-logo.svg'
+import thaySvg from '../media/thay-personagem.svg'
 
 export const store = {
   name: 'Açaí da thay',
@@ -27,6 +28,13 @@ export const hero = {
   highlight: 'Seu momento.',
   description:
     'Escolha o tamanho, selecione seus acompanhamentos e coberturas. A gente recebe seu pedido pelo WhatsApp.',
+  // Ilustração à direita do título. Apague `image` para voltar ao topo só com texto.
+  image: {
+    src: thaySvg,
+    alt: 'Thay, dona do Açaí da thay, acenando com um açaí na mão',
+    width: 400,
+    height: 520,
+  },
 }
 
 export const sizes = [
