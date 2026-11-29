@@ -1,4 +1,11 @@
-import { sizes, extras as extraCatalog, sauces, messageEmojis as emoji, sauceEmojis } from '../config/store.js'
+import {
+  sizes,
+  toppings as toppingCatalog,
+  extras as extraCatalog,
+  sauces,
+  messageEmojis as emoji,
+  sauceEmojis,
+} from '../config/store.js'
 import { money } from './format.js'
 
 /**
@@ -45,10 +52,17 @@ export const isValidItem = (item) =>
   Number.isInteger(item.qty) &&
   item.qty > 0
 
+/** Todos os acompanhamentos do cardápio estão marcados? (opção "Completo") */
+export const isComplete = (list) => toppingCatalog.length > 0 && toppingCatalog.every((t) => list.includes(t))
+
+/** Acompanhamentos em texto: "Completo" quando são todos, a lista quando são alguns, `empty` quando nenhum. */
+export const toppingsText = (list, empty = 'Nenhum') =>
+  isComplete(list) ? 'Completo' : list.length ? list.join(', ') : empty
+
 /** Texto curto: "Granola, Paçoca · Leite condensado · + Nutella". */
 export const itemDetails = (item) =>
   [
-    item.toppings.length ? item.toppings.join(', ') : 'Sem acompanhamentos',
+    toppingsText(item.toppings, 'Sem acompanhamentos'),
     item.sauce,
     item.extras.length ? `+ ${item.extras.join(', ')}` : null,
   ]
@@ -68,7 +82,7 @@ export function buildOrderMessage({ storeName, items, pickup }) {
 
   items.forEach((item, index) => {
     lines.push(`*${itemNumber(index + 1)} ${emoji.cup} ${item.qty}x Açaí ${item.size}* — ${money(itemTotal(item))}`)
-    lines.push(`${emoji.toppings} Acompanhamentos: ${item.toppings.length ? item.toppings.join(', ') : 'nenhum'}`)
+    lines.push(`${emoji.toppings} Acompanhamentos: ${toppingsText(item.toppings, 'nenhum')}`)
     lines.push(`${sauceEmojis[item.sauce] ?? sauceEmojis.default} Cobertura: ${item.sauce}`)
     if (item.extras.length)
       lines.push(`${emoji.extras} Adicionais: ${item.extras.map((v) => `${v} (+ ${money(extraPrice(v))})`).join(', ')}`)

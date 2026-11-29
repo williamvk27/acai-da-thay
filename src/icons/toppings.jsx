@@ -253,3 +253,28 @@ export const toppingIcons = {
     </Svg>
   ),
 }
+
+/** Ícone da opção "Completo": tigela de açaí transbordando de acompanhamentos, com um brilho. */
+export const completeIcon = (
+  <Svg>
+    {/* montinho de açaí */}
+    <path d="M8 25c1.5-11 30.5-11 32 0z" fill="#4A1046" />
+    {/* acompanhamentos por cima */}
+    <circle cx="15.5" cy="19" r="3.4" fill="#6B3A22" stroke="#3F2012" strokeWidth="1.2" />
+    <path d="M27 20c0-4 1.8-6.5 4-6.5s4 2.5 4 6.5c-2.6.8-5.4.8-8 0z" fill="#E8414F" stroke="#A81F2B" strokeWidth="1.2" />
+    <rect x="20" y="10.5" width="7" height="6" rx="1.6" fill="#D9AE73" stroke="#8E5E2C" strokeWidth="1.2" />
+    <ellipse cx="34.5" cy="22" rx="3.2" ry="2" fill="#E8C78B" stroke="#B98E4E" strokeWidth="1" />
+    <g>
+      <rect x="10" y="12.5" width="5" height="2" rx="1" transform="rotate(-30 12.5 13.5)" fill="#F5C542" />
+      <rect x="21" y="19" width="5" height="2" rx="1" transform="rotate(25 23.5 20)" fill="#4FA3E0" />
+      <rect x="28.5" y="10" width="5" height="2" rx="1" transform="rotate(60 31 11)" fill="#7BC043" />
+      <rect x="11.5" y="22" width="5" height="2" rx="1" transform="rotate(10 14 23)" fill="#E85D8A" />
+    </g>
+    {/* tigela */}
+    <path d="M5 26h38c0 9.5-8.5 16.5-19 16.5S5 35.5 5 26z" fill="#8A2C86" stroke="#5B1747" strokeWidth="1.8" />
+    <path d="M10 32c2.5 4 6.5 6.4 12 6.8" stroke="#A94BA5" strokeWidth="2" fill="none" strokeLinecap="round" />
+    <rect x="3.5" y="23" width="41" height="5" rx="2.5" fill="#A9C94B" stroke="#6E8A2A" strokeWidth="1.4" />
+    {/* brilho */}
+    <path d="M41 3l1.3 3.4 3.4 1.3-3.4 1.3L41 12.4l-1.3-3.4-3.4-1.3 3.4-1.3z" fill="#F5C542" />
+  </Svg>
+)

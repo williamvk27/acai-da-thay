@@ -17,7 +17,7 @@ import {
   Footer,
 } from './components'
 import * as config from './config/store.js'
-import { toppingIcons } from './icons/toppings.jsx'
+import { toppingIcons, completeIcon } from './icons/toppings.jsx'
 import { extraIcons } from './icons/extras.jsx'
 import { BagIcon, BagWithCount, WhatsAppIcon } from './icons/ui.jsx'
 import AcaiCups from './icons/AcaiCups.jsx'
@@ -26,7 +26,17 @@ import SauceBottles from './icons/SauceBottles.jsx'
 import ExtrasBadge from './icons/ExtrasBadge.jsx'
 import { money } from './utils/format.js'
 import { whatsappLink } from './utils/whatsapp.js'
-import { buildOrderMessage, itemDetails, itemTotal, orderTotal, unitCount, unitPrice, withItem } from './utils/order.js'
+import {
+  buildOrderMessage,
+  isComplete,
+  itemDetails,
+  itemTotal,
+  orderTotal,
+  toppingsText,
+  unitCount,
+  unitPrice,
+  withItem,
+} from './utils/order.js'
 import { useCart } from './hooks/useCart.js'
 
 const { store, sizes, toppings, sauces, extras } = config
@@ -48,6 +58,7 @@ export default function App() {
   const [editingId, setEditingId] = useState(null)
   const [sizeAlert, setSizeAlert] = useState(0) // > 0: aviso de "escolha um tamanho" (o número reinicia a tremidinha)
   const [askPending, setAskPending] = useState(false) // pergunta "e o açaí montado fora da sacola?" ao enviar
+  const [cascade, setCascade] = useState(false) // "Completo" acabou de marcar tudo: os ícones pulam em sequência
 
   const update = (patch) => setBuild((b) => ({ ...b, ...patch }))
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -57,6 +68,20 @@ export default function App() {
     const timer = setTimeout(() => setFeedback(null), 1800)
     return () => clearTimeout(timer)
   }, [feedback])
+
+  useEffect(() => {
+    if (!cascade) return
+    const timer = setTimeout(() => setCascade(false), 1200)
+    return () => clearTimeout(timer)
+  }, [cascade])
+
+  // Opção "Completo": marca todos os acompanhamentos (ou limpa todos ao desmarcar)
+  const allToppings = isComplete(build.toppings)
+  const someToppings = build.toppings.length > 0 && !allToppings
+  const toggleComplete = (checked) => {
+    update({ toppings: checked ? [...toppings] : [] })
+    setCascade(checked)
+  }
 
   const hasCart = cart.items.length > 0
   const editingItem = cart.items.find((i) => i.id === editingId)
@@ -200,13 +225,30 @@ export default function App() {
             asideClassName="max-[360px]:hidden"
           >
             <OptionGrid>
-              {toppings.map((t) => (
+              <CheckOption
+                name="topping-all"
+                value="Completo"
+                label={
+                  <>
+                    {/* em cartão estreito o texto encurta para não quebrar linha */}
+                    <b>Completo</b> <span className="text-muted">· todos</span>
+                    <span className="text-muted @max-[300px]/card:hidden"> os acompanhamentos</span>
+                  </>
+                }
+                icon={completeIcon}
+                checked={allToppings}
+                indeterminate={someToppings}
+                onChange={(_, c) => toggleComplete(c)}
+                className="col-span-full"
+              />
+              {toppings.map((t, i) => (
                 <CheckOption
                   key={t}
                   name="topping"
                   value={t}
                   icon={toppingIcons[t]}
                   checked={build.toppings.includes(t)}
+                  iconDelay={cascade ? 0.05 * (i + 1) : 0}
                   onChange={(v, c) => update({ toppings: toggle(build.toppings, toppings, v, c) })}
                 />
               ))}
@@ -313,7 +355,7 @@ export default function App() {
               ? [{ label: store.pickup.label, value: store.pickup.value }]
               : [
                   { label: 'Tamanho', value: build.size ?? 'Não escolhido' },
-                  { label: 'Acompanhamentos', value: build.toppings.length ? build.toppings.join(', ') : 'Nenhum' },
+                  { label: 'Acompanhamentos', value: toppingsText(build.toppings) },
                   { label: 'Cobertura', value: build.sauce },
                   { label: 'Adicionais', value: build.extras.length ? build.extras.join(', ') : 'Nenhum' },
                   {
