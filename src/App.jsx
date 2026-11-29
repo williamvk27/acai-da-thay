@@ -17,6 +17,8 @@ import {
   Footer,
 } from './components'
 import * as config from './config/store.js'
+import { toppingIcons } from './icons/toppings.jsx'
+import { extraIcons } from './icons/extras.jsx'
 import { money } from './utils/format.js'
 import { whatsappLink } from './utils/whatsapp.js'
 import { buildOrderMessage, itemDetails, itemTotal, orderTotal, unitCount, unitPrice } from './utils/order.js'
@@ -148,6 +150,7 @@ export default function App() {
                   key={t}
                   name="topping"
                   value={t}
+                  icon={toppingIcons[t]}
                   checked={build.toppings.includes(t)}
                   onChange={(v, c) => update({ toppings: toggle(build.toppings, toppings, v, c) })}
                 />
@@ -172,6 +175,7 @@ export default function App() {
                   key={e.value}
                   name="extra"
                   {...e}
+                  icon={extraIcons[e.value]}
                   checked={build.extras.includes(e.value)}
                   onChange={(v, c) => update({ extras: toggle(build.extras, extraValues, v, c) })}
                 />

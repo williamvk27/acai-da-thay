@@ -6,5 +6,6 @@
 export default function OptionGrid({ columns = 2, children }) {
   const layout =
     columns === 3 ? 'grid-cols-3 gap-[10px] mobile:grid-cols-2' : 'grid-cols-2 gap-2 mobile:grid-cols-2'
-  return <div className={`grid ${layout} xs:grid-cols-1`}>{children}</div>
+  // @container: os cartões se adaptam à largura da grade (ex.: ícones compactos quando ela é estreita)
+  return <div className={`@container/grid grid ${layout} xs:grid-cols-1`}>{children}</div>
 }
