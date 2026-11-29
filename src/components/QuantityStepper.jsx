@@ -1,5 +1,6 @@
 const sizes = {
-  md: { box: 'h-[47px]', button: 'w-11 text-[20px]', value: 'min-w-8 text-[15px]' },
+  // no celular os botões − e + ficam mais estreitos para sobrar espaço no botão ao lado
+  md: { box: 'h-[47px]', button: 'w-11 text-[20px] mobile:w-9', value: 'min-w-8 text-[15px]' },
   sm: { box: 'h-8', button: 'w-8 text-[16px]', value: 'min-w-6 text-[13px]' },
 }
 

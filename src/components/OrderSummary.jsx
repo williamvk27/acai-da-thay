@@ -5,14 +5,18 @@ import Button from './Button.jsx'
 /**
  * Painel com o resumo, total e botão de envio.
  * O conteúdo pode vir por `rows` (linhas rótulo/valor), por `children` (ex.: itens da sacola) ou pelos dois.
- * @param {{ id?: string, title?: string, rows?: {label: string, value: string}[], children?: React.ReactNode,
- *           totalLabel?: string, total: string, action: { label: string, href: string },
+ * @param {{ id?: string, title?: string, titleIcon?: React.ReactNode, rows?: {label: string, value: string}[],
+ *           children?: React.ReactNode, totalLabel?: string, total: string,
+ *           action: { label: string, href: string, icon?: React.ReactNode, iconClassName?: string, className?: string,
+ *                     onClick?: (e: React.MouseEvent) => void },
  *           notice?: string, contact?: { label: string, value: string },
- *           secondaryAction?: { label: string, onClick: () => void }, className?: string }} props
+ *           secondaryAction?: { label: string, onClick: () => void },
+ *           beforeAction?: React.ReactNode (ex.: um aviso logo acima do botão de envio), className?: string }} props
  */
 export default function OrderSummary({
   id,
   title = 'Resumo do pedido',
+  titleIcon,
   rows = [],
   children,
   totalLabel = 'Total do pedido',
@@ -21,11 +25,15 @@ export default function OrderSummary({
   notice,
   contact,
   secondaryAction,
+  beforeAction,
   className = '',
 }) {
   return (
     <Card as="aside" id={id} aria-live="polite" className={`sticky top-4 scroll-mt-4 p-[21px] mobile:static ${className}`}>
-      <h2 className="mx-0 mt-0 mb-4 font-oswald text-[23px] font-semibold text-berry mobile:text-[21px]">{title}</h2>
+      <h2 className="mx-0 mt-0 mb-4 flex items-center gap-2 font-oswald text-[23px] font-semibold text-berry mobile:text-[21px]">
+        {titleIcon}
+        {title}
+      </h2>
       {children}
       {rows.map((row) => (
         <SummaryRow key={row.label} {...row} />
@@ -34,7 +42,15 @@ export default function OrderSummary({
         <span>{totalLabel}</span>
         <output className="text-[22px]">{total}</output>
       </div>
-      <Button href={action.href} external>
+      {beforeAction}
+      <Button
+        href={action.href}
+        icon={action.icon}
+        iconClassName={action.iconClassName}
+        className={action.className}
+        onClick={action.onClick}
+        external
+      >
         {action.label}
       </Button>
       {notice && <p className="mt-3 mb-0 text-center text-[11px] leading-[1.5] text-muted">{notice}</p>}

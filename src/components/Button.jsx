@@ -8,23 +8,43 @@ const variants = {
 
 /**
  * Botão de ação. Com `href` vira link; sem `href` é um <button>.
- * @param {{ variant?: 'primary'|'secondary', href?: string, external?: boolean, className?: string }} props
+ * `icon` aparece à esquerda do texto (use ícones de ~18px para não mudar a altura do botão).
+ * `iconClassName` vai no espaço do ícone (ex.: "@max-[188px]/btn:hidden" esconde o ícone quando a área interna do botão, sem o padding, tem menos de 188px).
+ * @param {{ variant?: 'primary'|'secondary', href?: string, external?: boolean, icon?: React.ReactNode,
+ *           iconClassName?: string, className?: string }} props
  */
-export default function Button({ variant = 'primary', href, external = false, className = '', children, ...rest }) {
-  const classes = `${base} ${variants[variant]} ${className}`
+export default function Button({
+  variant = 'primary',
+  href,
+  external = false,
+  icon,
+  iconClassName = '',
+  className = '',
+  children,
+  ...rest
+}) {
+  // @container/btn: o ícone pode se esconder conforme a largura do próprio botão (ver iconClassName)
+  const classes = `${base} ${variants[variant]} ${icon ? '@container/btn' : ''} ${className}`
+  // o texto fica sempre num <span>, com ou sem ícone (mesma estrutura em todos os botões)
+  const content = (
+    <>
+      {icon && <span className={`-my-1 mr-2 flex flex-none ${iconClassName}`}>{icon}</span>}
+      <span>{children}</span>
+    </>
+  )
 
   if (href) {
     const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
     return (
       <a href={href} className={classes} {...externalProps} {...rest}>
-        {children}
+        {content}
       </a>
     )
   }
 
   return (
     <button type="button" className={classes} {...rest}>
-      {children}
+      {content}
     </button>
   )
 }

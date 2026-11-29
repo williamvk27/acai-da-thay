@@ -1,8 +1,22 @@
 /**
  * Bloco numerado do formulário.
- * @param {{ step: number|string, title: string, hint?: string, children: React.ReactNode }} props
+ * `aside` aparece à direita do título (ex.: uma ilustração). Ele usa margem negativa
+ * para não aumentar a altura do cabeçalho — use algo com até ~46px de altura.
+ * `asideClassName` vai no espaço do `aside` (ex.: "max-[360px]:hidden" para escondê-lo em telas estreitas).
+ * `hintClassName` muda o estilo da instrução (ex.: vermelho num aviso); trocar `hintKey` reinicia a animação dela.
+ * @param {{ step: number|string, title: string, hint?: string, hintClassName?: string, hintKey?: React.Key,
+ *           aside?: React.ReactNode, asideClassName?: string, children: React.ReactNode }} props
  */
-export default function FormSection({ step, title, hint, children }) {
+export default function FormSection({
+  step,
+  title,
+  hint,
+  hintClassName = '',
+  hintKey,
+  aside,
+  asideClassName = '',
+  children,
+}) {
   return (
     <section className="mb-[22px] border-b border-line pb-[22px] last:m-0 last:border-b-0 last:p-0">
       <div className="mb-[14px] flex items-center gap-[11px]">
@@ -11,8 +25,15 @@ export default function FormSection({ step, title, hint, children }) {
         </span>
         <div>
           <h2 className="m-0 text-[17px] font-bold text-berry">{title}</h2>
-          {hint && <p className="mt-[3px] mb-0 text-[12px] text-muted">{hint}</p>}
+          {hint && (
+            <p key={hintKey} className={`mt-[3px] mb-0 text-[12px] text-muted ${hintClassName}`}>
+              {hint}
+            </p>
+          )}
         </div>
+        {aside && (
+          <div className={`pointer-events-none -my-[6px] ml-auto flex flex-none ${asideClassName}`}>{aside}</div>
+        )}
       </div>
       {children}
     </section>

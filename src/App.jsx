@@ -19,16 +19,21 @@ import {
 import * as config from './config/store.js'
 import { toppingIcons } from './icons/toppings.jsx'
 import { extraIcons } from './icons/extras.jsx'
+import { BagIcon, BagWithCount, WhatsAppIcon } from './icons/ui.jsx'
+import AcaiCups from './icons/AcaiCups.jsx'
+import ToppingsScene from './icons/ToppingsScene.jsx'
+import SauceBottles from './icons/SauceBottles.jsx'
+import ExtrasBadge from './icons/ExtrasBadge.jsx'
 import { money } from './utils/format.js'
 import { whatsappLink } from './utils/whatsapp.js'
-import { buildOrderMessage, itemDetails, itemTotal, orderTotal, unitCount, unitPrice } from './utils/order.js'
+import { buildOrderMessage, itemDetails, itemTotal, orderTotal, unitCount, unitPrice, withItem } from './utils/order.js'
 import { useCart } from './hooks/useCart.js'
 
 const { store, sizes, toppings, sauces, extras } = config
 const extraValues = extras.map((e) => e.value)
 
-/** Açaí "em branco" do montador. */
-const emptyBuild = () => ({ size: sizes[0].value, toppings: [], sauce: sauces[0], extras: [], qty: 1 })
+/** Açaí "em branco" do montador. Começa sem tamanho: o cliente precisa escolher (evita pedir 200 ml sem querer). */
+const emptyBuild = () => ({ size: null, toppings: [], sauce: sauces[0], extras: [], qty: 1 })
 
 /** Adiciona ou remove um item de uma lista mantendo a ordem do cardápio. */
 const toggle = (list, catalog, value, checked) => {
@@ -41,6 +46,8 @@ export default function App() {
   const [build, setBuild] = useState(emptyBuild)
   const [feedback, setFeedback] = useState(null) // texto temporário no botão ("ADICIONADO ✓")
   const [editingId, setEditingId] = useState(null)
+  const [sizeAlert, setSizeAlert] = useState(0) // > 0: aviso de "escolha um tamanho" (o número reinicia a tremidinha)
+  const [askPending, setAskPending] = useState(false) // pergunta "e o açaí montado fora da sacola?" ao enviar
 
   const update = (patch) => setBuild((b) => ({ ...b, ...patch }))
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -62,7 +69,14 @@ export default function App() {
     build.extras.length > 0 ||
     build.qty !== 1
 
+  /** Avisa que falta o tamanho: rola até o passo 1 e destaca a instrução. */
+  const requireSize = () => {
+    setSizeAlert((n) => n + 1)
+    scrollTo('order-form')
+  }
+
   const addToCart = () => {
+    if (!build.size) return requireSize()
     cart.add(build)
     setBuild(emptyBuild())
     setFeedback('ADICIONADO ✓')
@@ -102,10 +116,27 @@ export default function App() {
     if (isEditing) stopEditing()
   }
 
-  // Sacola vazia → envia o açaí da tela (fluxo de 1 açaí continua sem passo extra).
+  // Sacola vazia → envia o açaí da tela (fluxo de 1 açaí continua sem passo extra), desde que tenha tamanho.
   const orderItems = hasCart ? cart.items : [build]
   const total = money(orderTotal(orderItems))
-  const message = buildOrderMessage({ storeName: store.name, items: orderItems, pickup: store.pickup })
+  const canSend = hasCart || Boolean(build.size)
+  const linkFor = (items) =>
+    whatsappLink(store.whatsapp.number, buildOrderMessage({ storeName: store.name, items, pickup: store.pickup }))
+
+  // Açaí montado (com tamanho) fora da sacola enquanto já existe sacola: só perguntamos na hora de enviar.
+  const hasPending = hasCart && !isEditing && Boolean(build.size)
+  const showPendingQuestion = askPending && hasPending
+  const openWhatsApp = (items) => {
+    setAskPending(false)
+    window.open(linkFor(items), '_blank', 'noopener,noreferrer')
+  }
+  const addPendingAndSend = () => {
+    const items = withItem(cart.items, build, store.maxQty)
+    cart.add(build)
+    setBuild(emptyBuild())
+    setFeedback('ADICIONADO ✓')
+    openWhatsApp(items)
+  }
 
   return (
     <>
@@ -129,7 +160,17 @@ export default function App() {
             </Notice>
           )}
 
-          <FormSection step={1} title="Escolha o tamanho" hint="Selecione uma opção para começar.">
+          <FormSection
+            step={1}
+            title="Escolha o tamanho"
+            hint="Selecione uma opção para começar."
+            // mesmo texto, só fica vermelho e treme: o cabeçalho não muda de tamanho
+            hintKey={sizeAlert}
+            hintClassName={sizeAlert ? 'text-[#C2362F]! animate-shake motion-reduce:animate-none' : ''}
+            // a `key` muda a cada tamanho escolhido, e os copos se enchem de novo
+            aside={<AcaiCups key={build.size} className="block h-[46px] w-auto xs:h-[38px]" />}
+            asideClassName="max-[360px]:hidden"
+          >
             <OptionGrid columns={3}>
               {sizes.map((s) => (
                 <SizeOption
@@ -137,13 +178,27 @@ export default function App() {
                   name="size"
                   {...s}
                   checked={build.size === s.value}
-                  onChange={(size) => update({ size })}
+                  onChange={(size) => {
+                    update({ size })
+                    setSizeAlert(0)
+                  }}
                 />
               ))}
             </OptionGrid>
           </FormSection>
 
-          <FormSection step={2} title="Acompanhamentos" hint="Marque quantos quiser.">
+          <FormSection
+            step={2}
+            title="Acompanhamentos"
+            hint="Marque quantos quiser."
+            aside={
+              // a `key` muda a cada acompanhamento marcado/desmarcado, e a cena dá um pulinho
+              <span key={build.toppings.join('|')} className="flex animate-hop motion-reduce:animate-none">
+                <ToppingsScene className="block h-[46px] w-auto xs:h-[38px]" />
+              </span>
+            }
+            asideClassName="max-[360px]:hidden"
+          >
             <OptionGrid>
               {toppings.map((t) => (
                 <CheckOption
@@ -158,7 +213,13 @@ export default function App() {
             </OptionGrid>
           </FormSection>
 
-          <FormSection step={3} title="Escolha a cobertura" hint="Selecione uma opção.">
+          <FormSection
+            step={3}
+            title="Escolha a cobertura"
+            hint="Selecione uma opção."
+            aside={<SauceBottles selected={build.sauce} className="block h-[46px] w-auto xs:h-[38px]" />}
+            asideClassName="max-[360px]:hidden"
+          >
             <SelectField
               id="sauce"
               label="Escolha a cobertura"
@@ -168,7 +229,18 @@ export default function App() {
             />
           </FormSection>
 
-          <FormSection step={4} title="Quer algum adicional?" hint="Os valores são somados ao pedido.">
+          <FormSection
+            step={4}
+            title="Quer algum adicional?"
+            hint="Os valores são somados ao pedido."
+            aside={
+              // a `key` muda a cada adicional marcado/desmarcado, e o ícone dá um pulinho
+              <span key={build.extras.join('|')} className="flex animate-hop motion-reduce:animate-none">
+                <ExtrasBadge className="block h-[46px] w-auto xs:h-[38px]" />
+              </span>
+            }
+            asideClassName="max-[360px]:hidden"
+          >
             <OptionGrid>
               {extras.map((e) => (
                 <CheckOption
@@ -194,9 +266,30 @@ export default function App() {
           >
             <div className="flex items-center gap-[10px] xs:flex-wrap">
               <QuantityStepper value={build.qty} max={store.maxQty} onChange={(qty) => update({ qty })} />
-              <Button variant="secondary" onClick={isEditing ? saveEditing : addToCart} className="flex-1">
+              <Button
+                variant="secondary"
+                onClick={isEditing ? saveEditing : addToCart}
+                className="flex-1"
+                iconClassName="min-[761px]:@max-[262px]/btn:hidden mobile:@max-[188px]/btn:hidden"
+                icon={
+                  // sem tamanho ainda não há o que pôr na sacola: o botão fica só com o texto
+                  build.size || feedback || isEditing ? (
+                    // bolinha = quantidade que vai entrar na sacola; a `key` reinicia o "pulinho" ao adicionar
+                    <BagWithCount
+                      key={feedback ?? 'parado'}
+                      count={build.qty}
+                      size="sm"
+                      className={feedback ? 'animate-pop motion-reduce:animate-none' : ''}
+                    />
+                  ) : null
+                }
+              >
                 {feedback ??
-                  (isEditing ? (
+                  (!build.size && !isEditing ? (
+                    <>
+                      ESCOLHA<span className="mobile:hidden">&nbsp;UM</span>&nbsp;TAMANHO
+                    </>
+                  ) : isEditing ? (
                     <>
                       SALVAR<span className="mobile:hidden">&nbsp;ALTERAÇÕES</span>&nbsp;· {money(itemTotal(build))}
                     </>
@@ -213,23 +306,61 @@ export default function App() {
         <OrderSummary
           id="pedido"
           title={hasCart ? 'Seu pedido' : 'Resumo do pedido'}
+          titleIcon={hasCart ? <BagIcon accent="var(--color-lime)" className="block h-[22px] w-[22px] flex-none" /> : null}
           className={hasCart ? '' : 'mobile:order-[-1]'}
           rows={
             hasCart
               ? [{ label: store.pickup.label, value: store.pickup.value }]
               : [
-                  { label: 'Tamanho', value: build.size },
+                  { label: 'Tamanho', value: build.size ?? 'Não escolhido' },
                   { label: 'Acompanhamentos', value: build.toppings.length ? build.toppings.join(', ') : 'Nenhum' },
                   { label: 'Cobertura', value: build.sauce },
                   { label: 'Adicionais', value: build.extras.length ? build.extras.join(', ') : 'Nenhum' },
-                  { label: 'Quantidade', value: `${build.qty} × ${money(unitPrice(build))}` },
+                  {
+                    label: 'Quantidade',
+                    value: build.size ? `${build.qty} × ${money(unitPrice(build))}` : String(build.qty),
+                  },
                   { label: store.pickup.label, value: store.pickup.value },
                 ]
           }
           total={total}
-          action={{ label: 'ENVIAR PEDIDO PELO WHATSAPP', href: whatsappLink(store.whatsapp.number, message) }}
+          action={{
+            label: 'ENVIAR PEDIDO PELO WHATSAPP',
+            href: canSend ? linkFor(orderItems) : '#monte',
+            onClick: !canSend
+              ? // sem tamanho e sem sacola: não abre o WhatsApp, leva o cliente ao passo 1
+                (e) => {
+                  e.preventDefault()
+                  requireSize()
+                }
+              : hasPending
+                ? // há um açaí montado fora da sacola: pergunta antes de enviar
+                  (e) => {
+                    e.preventDefault()
+                    setAskPending(true)
+                  }
+                : undefined,
+            // símbolo de 16px colado 6px no texto e laterais de 12px: cabe no painel do computador (área interna 252px)
+            icon: <WhatsAppIcon className="-mr-0.5 block h-4 w-4" />,
+            className: 'px-3',
+            // se a área interna do botão ficar menor que texto + símbolo, o símbolo sai (o texto nunca quebra por causa dele)
+            iconClassName: '@max-[249px]/btn:hidden',
+          }}
           notice="Seu pedido será enviado para confirmação. Acompanhamentos à vontade, já inclusos no preço."
           contact={{ label: 'WhatsApp', value: store.whatsapp.display }}
+          beforeAction={
+            showPendingQuestion && (
+              <Notice
+                className="mb-3"
+                actions={[
+                  { label: 'Adicionar e enviar', onClick: addPendingAndSend, primary: true },
+                  { label: 'Enviar sem ele', onClick: () => openWhatsApp(cart.items) },
+                ]}
+              >
+                Você montou outro açaí (<b>{`${build.qty}x ${build.size}`}</b>) que ainda não está na sacola.
+              </Notice>
+            )
+          }
           secondaryAction={
             hasCart
               ? { label: 'Esvaziar sacola', onClick: clearCart }
@@ -253,11 +384,6 @@ export default function App() {
               onRemove={() => removeItem(item.id)}
             />
           ))}
-          {hasCart && !isEditing && buildIsDirty && (
-            <Notice className="my-3">
-              Você montou um açaí que ainda não está na sacola. Toque em <b>Adicionar à sacola</b> para incluí-lo.
-            </Notice>
-          )}
         </OrderSummary>
       </main>
 

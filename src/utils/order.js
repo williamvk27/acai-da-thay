@@ -26,6 +26,15 @@ export const unitCount = (items) => items.reduce((sum, item) => sum + item.qty, 
 export const itemKey = (item) =>
   JSON.stringify([item.size, [...item.toppings].sort(), item.sauce, [...item.extras].sort()])
 
+/** Lista com o item adicionado; se já houver um igual, soma a quantidade (limitada a `maxQty`). */
+export function withItem(list, item, maxQty = 20) {
+  const clamp = (qty) => Math.max(1, Math.min(maxQty, qty))
+  const key = itemKey(item)
+  const same = list.find((i) => itemKey(i) === key)
+  if (same) return list.map((i) => (i === same ? { ...i, qty: clamp(i.qty + item.qty) } : i))
+  return [...list, { ...item, qty: clamp(item.qty) }]
+}
+
 /** Confere se um item (ex.: vindo do navegador) ainda bate com o cardápio. */
 export const isValidItem = (item) =>
   item &&
