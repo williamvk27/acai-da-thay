@@ -32,7 +32,7 @@ export default function CheckOption({
 
   return (
     <label
-      className={`@container/card flex min-h-10 cursor-pointer items-center gap-[9px] rounded-[10px] border border-line px-[11px] py-[9px] text-[13px] has-[input:checked]:border-[#9fb747] has-[input:checked]:bg-[#f8faee] ${icon ? '@max-[420px]/grid:gap-[6px] @max-[420px]/grid:px-[9px]' : ''} ${className}`}
+      className={`@container/card flex min-h-10 cursor-pointer items-center gap-[9px] rounded-[10px] border border-line px-[11px] py-[9px] text-[13px] has-[input:checked]:border-ok-line has-[input:checked]:bg-ok-bg ${icon ? '@max-[420px]/grid:gap-[6px] @max-[420px]/grid:px-[9px]' : ''} ${className}`}
     >
       <input
         ref={inputRef}
@@ -41,11 +41,11 @@ export default function CheckOption({
         value={value}
         checked={checked}
         onChange={(e) => onChange(value, e.target.checked)}
-        className="peer m-0 h-[17px] w-[17px] flex-none accent-berry"
+        className="peer m-0 h-[17px] w-[17px] flex-none accent-berry dark:accent-brand"
       />
       {icon && (
         <span
-          className="pointer-events-none -my-[3px] block h-[26px] w-[26px] flex-none peer-checked:animate-pop motion-reduce:animate-none @max-[420px]/grid:my-0 @max-[420px]/grid:h-5 @max-[420px]/grid:w-5"
+          className="glow-dark pointer-events-none -my-[3px] block h-[26px] w-[26px] flex-none peer-checked:animate-pop motion-reduce:animate-none @max-[420px]/grid:my-0 @max-[420px]/grid:h-5 @max-[420px]/grid:w-5"
           style={iconDelay ? { animationDelay: `${iconDelay}s` } : undefined}
         >
           {icon}
@@ -59,7 +59,7 @@ export default function CheckOption({
         // Nome + preço lado a lado; em cartões estreitos o preço desce para baixo do nome (nunca é cortado)
         <span className="flex min-w-0 flex-1 items-center justify-between gap-2 peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lime @max-[220px]/card:flex-col @max-[220px]/card:items-start @max-[220px]/card:gap-0">
           <span className="leading-[1.3]">{label}</span>
-          <b className="text-[11px] font-bold whitespace-nowrap text-berry2">+ {money(price)}</b>
+          <b className="text-[11px] font-bold whitespace-nowrap text-brand2">+ {money(price)}</b>
         </span>
       )}
     </label>

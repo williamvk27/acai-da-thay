@@ -8,10 +8,13 @@ import Logo from './Logo.jsx'
  * - `iconSrc`: imagem só do ícone, com nome/tagline em texto ao lado.
  * - nenhum dos dois: selo com a letra `logoLetter` + textos (visual original).
  *
+ * `tools`: elementos extras à esquerda do botão (ex.: botão de tema claro/escuro).
+ *
  * @param {{ logoSrc?: string, iconSrc?: string, logoAlt?: string, logoLetter?: string, name: string,
- *           highlight?: string, tagline?: string, cta?: { label: string, href: string } }} props
+ *           highlight?: string, tagline?: string, cta?: { label: string, href: string },
+ *           tools?: React.ReactNode }} props
  */
-export default function Header({ logoSrc, iconSrc, logoAlt, logoLetter, name, highlight, tagline, cta }) {
+export default function Header({ logoSrc, iconSrc, logoAlt, logoLetter, name, highlight, tagline, cta, tools }) {
   const alt = logoAlt ?? [name, highlight].filter(Boolean).join(' ')
 
   return (
@@ -39,13 +42,18 @@ export default function Header({ logoSrc, iconSrc, logoAlt, logoLetter, name, hi
           </div>
         </div>
       )}
-      {cta && (
-        <a
-          href={cta.href}
-          className="rounded-[24px] bg-lime px-4 py-[11px] text-[13px] font-extrabold text-berry no-underline xs:px-[11px] xs:py-[9px] xs:text-[11px]"
-        >
-          {cta.label}
-        </a>
+      {(cta || tools) && (
+        <div className="flex items-center gap-[10px] xs:gap-2">
+          {tools}
+          {cta && (
+            <a
+              href={cta.href}
+              className="rounded-[24px] bg-lime px-4 py-[11px] text-[13px] font-extrabold text-berry no-underline xs:px-[11px] xs:py-[9px] xs:text-[11px]"
+            >
+              {cta.label}
+            </a>
+          )}
+        </div>
       )}
     </header>
   )

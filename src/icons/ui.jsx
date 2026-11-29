@@ -51,3 +51,27 @@ export function WhatsAppIcon({ className = '' }) {
     </svg>
   )
 }
+
+/** Lua (botão do tema, no modo claro). */
+export function MoonIcon({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
+      <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z" fill="currentColor" />
+      <circle cx="17.6" cy="5.2" r="1" fill="currentColor" opacity=".7" />
+      <circle cx="20.4" cy="9" r=".7" fill="currentColor" opacity=".55" />
+    </svg>
+  )
+}
+
+/** Sol (botão do tema, no modo escuro). */
+export function SunIcon({ className = '' }) {
+  const rays = [0, 45, 90, 135, 180, 225, 270, 315]
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="4.6" fill="currentColor" />
+      {rays.map((a) => (
+        <rect key={a} x="11" y="1.6" width="2" height="3.6" rx="1" fill="currentColor" transform={`rotate(${a} 12 12)`} />
+      ))}
+    </svg>
+  )
+}

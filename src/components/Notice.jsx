@@ -1,4 +1,4 @@
-const base = 'rounded-[10px] bg-[#f8faee] px-3 py-[10px] text-[12px] leading-[1.45] text-[#4d5e22]'
+const base = 'rounded-[10px] bg-ok-bg px-3 py-[10px] text-[12px] leading-[1.45] text-ok-text'
 
 /**
  * Aviso em destaque (fundo verde-claro).
@@ -21,7 +21,7 @@ export default function Notice({ children, action, actions, className = '' }) {
               className={
                 a.primary
                   ? 'cursor-pointer rounded-lg border-0 bg-berry px-3 py-[7px] text-[12px] font-extrabold text-white hover:[filter:brightness(1.15)]'
-                  : 'cursor-pointer rounded-lg border border-line bg-white px-3 py-[6px] text-[12px] font-bold text-berry hover:bg-[#faf5f9]'
+                  : 'cursor-pointer rounded-lg border border-line bg-surface px-3 py-[6px] text-[12px] font-bold text-brand hover:bg-soft'
               }
             >
               {a.label}
@@ -39,7 +39,7 @@ export default function Notice({ children, action, actions, className = '' }) {
         <button
           type="button"
           onClick={action.onClick}
-          className="flex-none cursor-pointer border-0 bg-transparent p-1 text-[12px] font-bold whitespace-nowrap text-berry underline underline-offset-2"
+          className="flex-none cursor-pointer border-0 bg-transparent p-1 text-[12px] font-bold whitespace-nowrap text-brand underline underline-offset-2"
         >
           {action.label}
         </button>

@@ -10,13 +10,13 @@ const sizes = {
  */
 export default function QuantityStepper({ value, onChange, min = 1, max = 20, size = 'md', label = 'Quantidade' }) {
   const s = sizes[size]
-  const buttonClass = `${s.button} grid h-full cursor-pointer place-items-center border-0 bg-transparent font-extrabold text-berry hover:bg-[#faf5f9] disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent focus-visible:outline-[3px] focus-visible:outline-offset-[-3px] focus-visible:outline-lime`
+  const buttonClass = `${s.button} grid h-full cursor-pointer place-items-center border-0 bg-transparent font-extrabold text-brand hover:bg-soft disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent focus-visible:outline-[3px] focus-visible:outline-offset-[-3px] focus-visible:outline-lime`
 
   return (
     <div
       role="group"
       aria-label={label}
-      className={`${s.box} inline-flex flex-none items-center overflow-hidden rounded-xl border-[1.5px] border-line bg-white`}
+      className={`${s.box} inline-flex flex-none items-center overflow-hidden rounded-xl border-[1.5px] border-line bg-surface`}
     >
       <button
         type="button"

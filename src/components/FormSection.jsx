@@ -20,11 +20,11 @@ export default function FormSection({
   return (
     <section className="mb-[22px] border-b border-line pb-[22px] last:m-0 last:border-b-0 last:p-0">
       <div className="mb-[14px] flex items-center gap-[11px]">
-        <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-[#f1e5ee] text-[13px] font-extrabold text-berry">
+        <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-chip text-[13px] font-extrabold text-brand">
           {step}
         </span>
         <div>
-          <h2 className="m-0 text-[17px] font-bold text-berry">{title}</h2>
+          <h2 className="m-0 text-[17px] font-bold text-brand">{title}</h2>
           {hint && (
             <p key={hintKey} className={`mt-[3px] mb-0 text-[12px] text-muted ${hintClassName}`}>
               {hint}
@@ -32,7 +32,7 @@ export default function FormSection({
           )}
         </div>
         {aside && (
-          <div className={`pointer-events-none -my-[6px] ml-auto flex flex-none ${asideClassName}`}>{aside}</div>
+          <div className={`glow-dark pointer-events-none -my-[6px] ml-auto flex flex-none ${asideClassName}`}>{aside}</div>
         )}
       </div>
       {children}

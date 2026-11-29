@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   Header,
+  ThemeToggle,
   Hero,
   Card,
   FormSection,
@@ -38,6 +39,7 @@ import {
   withItem,
 } from './utils/order.js'
 import { useCart } from './hooks/useCart.js'
+import { useTheme } from './hooks/useTheme.js'
 
 const { store, sizes, toppings, sauces, extras } = config
 const extraValues = extras.map((e) => e.value)
@@ -53,6 +55,7 @@ const toggle = (list, catalog, value, checked) => {
 
 export default function App() {
   const cart = useCart({ maxQty: store.maxQty })
+  const theme = useTheme()
   const [build, setBuild] = useState(emptyBuild)
   const [feedback, setFeedback] = useState(null) // texto temporário no botão ("ADICIONADO ✓")
   const [editingId, setEditingId] = useState(null)
@@ -165,7 +168,7 @@ export default function App() {
 
   return (
     <>
-      <Header {...config.header} />
+      <Header {...config.header} tools={<ThemeToggle theme={theme.theme} onToggle={theme.toggle} />} />
       <Hero {...config.hero} />
 
       <main
@@ -191,7 +194,7 @@ export default function App() {
             hint="Selecione uma opção para começar."
             // mesmo texto, só fica vermelho e treme: o cabeçalho não muda de tamanho
             hintKey={sizeAlert}
-            hintClassName={sizeAlert ? 'text-[#C2362F]! animate-shake motion-reduce:animate-none' : ''}
+            hintClassName={sizeAlert ? 'text-alert! animate-shake motion-reduce:animate-none' : ''}
             // a `key` muda a cada tamanho escolhido, e os copos se enchem de novo
             aside={<AcaiCups key={build.size} className="block h-[46px] w-auto xs:h-[38px]" />}
             asideClassName="max-[360px]:hidden"

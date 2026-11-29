@@ -3,7 +3,7 @@ const base =
 
 const variants = {
   primary: 'bg-lime text-[#26300e] hover:[filter:brightness(.96)] focus-visible:outline-berry',
-  secondary: 'bg-berry text-white hover:[filter:brightness(1.15)] focus-visible:outline-lime',
+  secondary: 'bg-berry dark:bg-berry2 text-white hover:[filter:brightness(1.15)] focus-visible:outline-lime',
 }
 
 /**

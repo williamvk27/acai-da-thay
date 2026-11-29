@@ -9,7 +9,7 @@ export default function SelectField({ id, label, options, value, onChange }) {
       aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full rounded-[10px] border-[1.5px] border-line bg-white px-[13px] py-3 font-sans text-[14px] leading-[normal] font-medium text-ink focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-lime"
+      className="w-full rounded-[10px] border-[1.5px] border-line bg-surface px-[13px] py-3 font-sans text-[14px] leading-[normal] font-medium text-ink focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-lime"
     >
       {options.map((option) => {
         const { value: v, label: l = v } = typeof option === 'string' ? { value: option } : option

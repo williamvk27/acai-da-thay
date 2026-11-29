@@ -3,6 +3,8 @@
 /* Breakpoints idênticos ao CSS original (max-width inclusivo) */
 @custom-variant mobile (@media (max-width: 760px));
 @custom-variant xs (@media (max-width: 380px));
+/* Modo escuro: classe "dark" no <html> (colocada antes de a página aparecer, ver index.html) */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-berry: #5b1747;
@@ -12,6 +14,21 @@
   --color-ink: #251d25;
   --color-muted: #786f76;
   --color-line: #eadfe7;
+
+  /* Cores por função: no modo escuro trocam de valor (ver .dark abaixo) */
+  --color-surface: #ffffff; /* cartões e campos */
+  --color-soft: #faf5f9; /* opção selecionada, hover */
+  --color-chip: #f1e5ee; /* bolinha do número do passo */
+  --color-line-soft: #f3edf1; /* divisórias internas */
+  --color-brand: #5b1747; /* títulos e textos roxos */
+  --color-brand2: #7d285f; /* links e preços dos adicionais */
+  --color-price: #62772d; /* preço dos tamanhos */
+  --color-ok-bg: #f8faee; /* avisos e opção marcada */
+  --color-ok-text: #4d5e22;
+  --color-ok-line: #9fb747;
+  --color-faint: #8f828b; /* rodapé */
+  --color-alert: #c2362f; /* "escolha um tamanho" */
+  --color-ring: #5b17471a; /* contorno suave da opção selecionada */
 
   --font-sans: 'DM Sans', sans-serif;
   --font-oswald: Oswald, sans-serif;
@@ -56,11 +73,44 @@
     40% { transform: translateY(-5px) rotate(-3deg); }
   }
 
+  /* Botão do tema: o ícone gira ao trocar sol ↔ lua */
+  --animate-theme-spin: theme-spin 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+  @keyframes theme-spin {
+    from { transform: rotate(-120deg) scale(0.4); opacity: 0; }
+    to { transform: rotate(0) scale(1); opacity: 1; }
+  }
+
   --animate-cup-bob: cup-bob 3.2s ease-in-out infinite;
   @keyframes cup-bob {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-3px); }
   }
+}
+
+/* Modo escuro: roxo bem escuro (identidade da marca), cartões um tom acima, texto creme */
+.dark {
+  color-scheme: dark; /* campos nativos (lista de cobertura, caixas) também ficam escuros */
+  --color-cream: #160c14;
+  --color-ink: #f3ebf0;
+  --color-muted: #b7a6b1;
+  --color-line: #3b2535;
+  --color-surface: #22131e;
+  --color-soft: #331a2c;
+  --color-chip: #3d1f35;
+  --color-line-soft: #321f2c;
+  --color-brand: #f0b4dc;
+  --color-brand2: #e09acb;
+  --color-price: #bcd86a;
+  --color-ok-bg: #262a14;
+  --color-ok-text: #d3e79a;
+  --color-ok-line: #a9c94b;
+  --color-faint: #8d7b87;
+  --color-alert: #ff8a7f;
+  --color-ring: #f0b4dc33;
+}
+/* No escuro, ilustrações e ícones ganham um contorno claro suave (os marrons/roxos somem no fundo escuro) */
+.dark .glow-dark {
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.45)) drop-shadow(0 0 6px rgb(240 180 220 / 0.14));
 }
 
 @layer base {

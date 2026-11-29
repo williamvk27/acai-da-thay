@@ -30,7 +30,7 @@ export default function OrderSummary({
 }) {
   return (
     <Card as="aside" id={id} aria-live="polite" className={`sticky top-4 scroll-mt-4 p-[21px] mobile:static ${className}`}>
-      <h2 className="mx-0 mt-0 mb-4 flex items-center gap-2 font-oswald text-[23px] font-semibold text-berry mobile:text-[21px]">
+      <h2 className="mx-0 mt-0 mb-4 flex items-center gap-2 font-oswald text-[23px] font-semibold text-brand mobile:text-[21px]">
         {titleIcon}
         {title}
       </h2>
@@ -38,7 +38,7 @@ export default function OrderSummary({
       {rows.map((row) => (
         <SummaryRow key={row.label} {...row} />
       ))}
-      <div className="flex items-center justify-between pt-4 pb-[13px] font-extrabold text-berry">
+      <div className="flex items-center justify-between pt-4 pb-[13px] font-extrabold text-brand">
         <span>{totalLabel}</span>
         <output className="text-[22px]">{total}</output>
       </div>
@@ -56,7 +56,7 @@ export default function OrderSummary({
       {notice && <p className="mt-3 mb-0 text-center text-[11px] leading-[1.5] text-muted">{notice}</p>}
       {contact && (
         <p className="mt-[14px] mb-0 text-center text-[12px] text-muted">
-          {contact.label} <b className="text-berry">{contact.value}</b>
+          {contact.label} <b className="text-brand">{contact.value}</b>
         </p>
       )}
       {secondaryAction && (
@@ -64,7 +64,7 @@ export default function OrderSummary({
           <button
             type="button"
             onClick={secondaryAction.onClick}
-            className="cursor-pointer border-0 bg-transparent p-1 text-[12px] font-bold text-muted underline underline-offset-2 hover:text-berry"
+            className="cursor-pointer border-0 bg-transparent p-1 text-[12px] font-bold text-muted underline underline-offset-2 hover:text-brand"
           >
             {secondaryAction.label}
           </button>
