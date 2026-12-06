@@ -16,6 +16,7 @@ import {
   OrderSummary,
   MobileCartBar,
   Footer,
+  SplashIntro,
 } from './components'
 import * as config from './config/store.js'
 import { toppingIcons, completeIcon } from './icons/toppings.jsx'
@@ -168,6 +169,7 @@ export default function App() {
 
   return (
     <>
+      <SplashIntro logoSrc={config.header.logoSrc} logoAlt={config.store.name} tagline={config.header.tagline} />
       <Header {...config.header} tools={<ThemeToggle theme={theme.theme} onToggle={theme.toggle} />} />
       <Hero {...config.hero} />
 

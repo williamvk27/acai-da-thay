@@ -10,6 +10,12 @@
         var t = localStorage.getItem('acai-da-thay:tema')
         if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
           document.documentElement.classList.add('dark')
+        // Abertura animada: 1ª visita no celular (ou sempre com ?abertura no endereço). Mesma chave do SplashIntro.jsx
+        var forcar = /[?&]abertura\b/.test(location.search)
+        var viu = localStorage.getItem('acai-da-thay:abertura')
+        var celular = matchMedia('(max-width: 760px)').matches
+        var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (forcar || (!viu && celular && !calmo)) document.documentElement.classList.add('intro')
       } catch (e) {}
     </script>
     <title>Monte seu açaí | Açaí da thay</title>
