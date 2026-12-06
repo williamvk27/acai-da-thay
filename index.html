@@ -10,14 +10,20 @@
         var t = localStorage.getItem('acai-da-thay:tema')
         if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
           document.documentElement.classList.add('dark')
+        // Abertura animada: 1ª visita no celular (ou sempre com ?abertura no endereço). Mesma chave do SplashIntro.jsx
+        var forcar = /[?&]abertura\b/.test(location.search)
+        var viu = localStorage.getItem('acai-da-thay:abertura')
+        var celular = matchMedia('(max-width: 760px)').matches
+        var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (forcar || (!viu && celular && !calmo)) document.documentElement.classList.add('intro')
       } catch (e) {}
     </script>
     <title>Monte seu açaí | Açaí da thay</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-BNbGPbBh.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-ZC223bZy.css">
+    <script type="module" crossorigin src="./assets/index-D2NO6sO7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B4oszb9s.css">
   </head>
   <body>
     <div id="root"></div>
